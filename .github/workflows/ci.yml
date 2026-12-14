@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.4"
+
+      - name: Install backend dependencies
+        run: uv sync --locked --group dev
+
+      - name: Run backend tests
+        run: uv run pytest
+
+      - name: Lint backend
+        run: uv run ruff check app tests evals
+
+      - name: Check backend formatting
+        run: uv run ruff format --check app tests evals
+
+      - name: Run offline evaluations
+        run: uv run python -m evals.run --output /tmp/leadscore-evals.json
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Lint frontend
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+      - name: Build API container
+        run: docker build --file Dockerfile.api --tag leadscore-api:ci .
+
+      - name: Build frontend container
+        run: >-
+          docker build
+          --file frontend/Dockerfile
+          --build-arg API_SERVER_ORIGIN=http://api:8000
+          --tag leadscore-frontend:ci
+          frontend

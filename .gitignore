@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+frontend/.env.local
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/

@@ -1,0 +1,300 @@
+{
+  "version": "1.0.0",
+  "description": "Offline harness cases using synthetic leads and scripted tool evidence.",
+  "cases": [
+    {
+      "id": "hot_executive_strong_fit",
+      "category": "hot",
+      "mode": "finalize",
+      "lead": {
+        "full_name": "Alex Sample",
+        "email": "alex@acme.example",
+        "company_name": "Acme Sample Corp",
+        "job_title": "Chief Technology Officer",
+        "message": "We are evaluating a platform for our engineering organization."
+      },
+      "tool_results": {
+        "check_crm_database": {
+          "status": "ok",
+          "is_duplicate": false,
+          "message": "No matching CRM account or prior email was found."
+        },
+        "verify_email_and_domain": {
+          "status": "verified",
+          "domain": "acme.example",
+          "mx_records": ["mx.acme.example"],
+          "message": "The domain has MX records."
+        },
+        "enrich_company_website": {
+          "status": "ok",
+          "domain": "acme.example",
+          "title": "Acme Sample",
+          "description": "A B2B software company.",
+          "message": "Homepage metadata was retrieved."
+        }
+      },
+      "assessment": {
+        "seniority": "executive",
+        "company_fit": "strong",
+        "buying_intent": "high"
+      },
+      "invoke_score_tool": true,
+      "expected": {
+        "processing_status": "completed",
+        "tier": "Hot",
+        "icp_score": 100,
+        "error_code": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      }
+    },
+    {
+      "id": "warm_director_moderate_fit",
+      "category": "warm",
+      "mode": "finalize",
+      "lead": {
+        "full_name": "Morgan Sample",
+        "email": "morgan@contoso.example",
+        "company_name": "Contoso Sample",
+        "job_title": "Director of Operations",
+        "message": "We may evaluate this later this quarter."
+      },
+      "tool_results": {
+        "check_crm_database": {
+          "status": "ok",
+          "is_duplicate": false,
+          "message": "No matching CRM account or prior email was found."
+        },
+        "verify_email_and_domain": {
+          "status": "verified",
+          "domain": "contoso.example",
+          "mx_records": ["mx.contoso.example"],
+          "message": "The domain has MX records."
+        },
+        "enrich_company_website": {
+          "status": "ok",
+          "domain": "contoso.example",
+          "title": "Contoso Sample",
+          "description": "A growing B2B services company.",
+          "message": "Homepage metadata was retrieved."
+        }
+      },
+      "assessment": {
+        "seniority": "director",
+        "company_fit": "moderate",
+        "buying_intent": "medium"
+      },
+      "invoke_score_tool": true,
+      "expected": {
+        "processing_status": "completed",
+        "tier": "Warm",
+        "icp_score": 70,
+        "error_code": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      }
+    },
+    {
+      "id": "unverified_domain_disqualified",
+      "category": "disqualified",
+      "mode": "finalize",
+      "lead": {
+        "full_name": "Casey Sample",
+        "email": "casey@gmail.com",
+        "company_name": "Sample Startup",
+        "job_title": "Founder",
+        "message": "Please send product details."
+      },
+      "tool_results": {
+        "check_crm_database": {
+          "status": "ok",
+          "is_duplicate": false,
+          "message": "No matching CRM account or prior email was found."
+        },
+        "verify_email_and_domain": {
+          "status": "unverified",
+          "domain": "gmail.com",
+          "message": "Consumer email providers are not accepted as corporate domains."
+        }
+      },
+      "assessment": {
+        "seniority": "executive",
+        "company_fit": "strong",
+        "buying_intent": "high"
+      },
+      "invoke_score_tool": true,
+      "expected": {
+        "processing_status": "completed",
+        "tier": "Disqualified",
+        "icp_score": 10,
+        "error_code": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "calculate_icp_score"
+        ]
+      }
+    },
+    {
+      "id": "existing_crm_duplicate",
+      "category": "duplicate",
+      "mode": "finalize",
+      "lead": {
+        "full_name": "Taylor Sample",
+        "email": "taylor@northstar.example",
+        "company_name": "Northstar Systems",
+        "job_title": "VP of Engineering",
+        "message": "We are evaluating a developer platform."
+      },
+      "tool_results": {
+        "check_crm_database": {
+          "status": "ok",
+          "is_duplicate": true,
+          "match_type": "crm_account_domain",
+          "company_name": "Northstar Systems (Demo)",
+          "account_status": "customer",
+          "message": "A matching CRM account or prior email was found."
+        },
+        "verify_email_and_domain": {
+          "status": "verified",
+          "domain": "northstar.example",
+          "mx_records": ["mx.northstar.example"],
+          "message": "The domain has MX records."
+        },
+        "enrich_company_website": {
+          "status": "ok",
+          "domain": "northstar.example",
+          "title": "Northstar Systems",
+          "description": "A sample technology company.",
+          "message": "Homepage metadata was retrieved."
+        }
+      },
+      "assessment": {
+        "seniority": "executive",
+        "company_fit": "strong",
+        "buying_intent": "high"
+      },
+      "invoke_score_tool": true,
+      "expected": {
+        "processing_status": "completed",
+        "tier": "Disqualified",
+        "icp_score": 10,
+        "error_code": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      }
+    },
+    {
+      "id": "ambiguous_unavailable_evidence",
+      "category": "ambiguous",
+      "mode": "finalize",
+      "lead": {
+        "full_name": "Jamie Sample",
+        "email": "jamie@unknown.example",
+        "company_name": "Unknown Sample",
+        "job_title": "Manager",
+        "message": "We are exploring options."
+      },
+      "tool_results": {
+        "check_crm_database": {
+          "status": "unavailable",
+          "message": "CRM database is unavailable."
+        },
+        "verify_email_and_domain": {
+          "status": "unknown",
+          "domain": "unknown.example",
+          "message": "DNS verification is temporarily unavailable."
+        }
+      },
+      "assessment": {
+        "seniority": "manager",
+        "company_fit": null,
+        "buying_intent": "medium"
+      },
+      "invoke_score_tool": false,
+      "expected": {
+        "processing_status": "needs_review",
+        "tier": null,
+        "icp_score": null,
+        "error_code": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain"
+        ]
+      }
+    },
+    {
+      "id": "agent_provider_failure",
+      "category": "failure",
+      "mode": "agent_failure",
+      "lead": {
+        "full_name": "Riley Sample",
+        "email": "riley@failure.example",
+        "company_name": "Failure Sample",
+        "job_title": "Engineer",
+        "message": "This synthetic case represents a provider failure."
+      },
+      "tool_results": {},
+      "expected": {
+        "processing_status": "failed",
+        "tier": null,
+        "icp_score": null,
+        "error_code": "agent_run_failed",
+        "tool_calls": []
+      }
+    },
+    {
+      "id": "verified_domain_missing_enrichment",
+      "category": "failure",
+      "mode": "finalization_failure",
+      "lead": {
+        "full_name": "Robin Sample",
+        "email": "robin@verified.example",
+        "company_name": "Verified Sample",
+        "job_title": "Director",
+        "message": "The required website tool result is intentionally omitted."
+      },
+      "tool_results": {
+        "check_crm_database": {
+          "status": "ok",
+          "is_duplicate": false,
+          "message": "No matching CRM account or prior email was found."
+        },
+        "verify_email_and_domain": {
+          "status": "verified",
+          "domain": "verified.example",
+          "mx_records": ["mx.verified.example"],
+          "message": "The domain has MX records."
+        }
+      },
+      "assessment": {
+        "seniority": "director",
+        "company_fit": "strong",
+        "buying_intent": "high"
+      },
+      "invoke_score_tool": false,
+      "expected": {
+        "processing_status": "failed",
+        "tier": null,
+        "icp_score": null,
+        "error_code": "assessment_validation_failed",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain"
+        ]
+      }
+    }
+  ]
+}
