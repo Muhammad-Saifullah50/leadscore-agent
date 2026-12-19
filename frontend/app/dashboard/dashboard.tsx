@@ -161,6 +161,17 @@ function ReportDetails({
           </div>
         </dl>
 
+        <section className="drawer-section">
+          <h3>Submitted lead</h3>
+          <dl className="facts">
+            <div>
+              <dt>Email</dt>
+              <dd>{report.lead.email}</dd>
+            </div>
+          </dl>
+          <p>{report.lead.message}</p>
+        </section>
+
         {report.company_summary ? (
           <section className="drawer-section">
             <h3>Company summary</h3>
