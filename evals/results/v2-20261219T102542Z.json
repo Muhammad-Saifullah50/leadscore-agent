@@ -1,0 +1,661 @@
+{
+  "case_count": 26,
+  "cases": [
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 100,
+        "processing_status": "completed",
+        "tier": "Hot",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "hot",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "hot_executive_strong_fit",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 70,
+        "processing_status": "completed",
+        "tier": "Warm",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "warm",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "warm_director_moderate_fit",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 10,
+        "processing_status": "completed",
+        "tier": "Disqualified",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "disqualified",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "unverified_domain_disqualified",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 10,
+        "processing_status": "completed",
+        "tier": "Disqualified",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "duplicate",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "existing_crm_duplicate",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": null,
+        "processing_status": "needs_review",
+        "tier": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain"
+        ]
+      },
+      "category": "ambiguous",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "ambiguous_unavailable_evidence",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": "agent_run_failed",
+        "icp_score": null,
+        "processing_status": "failed",
+        "tier": null,
+        "tool_calls": []
+      },
+      "category": "failure",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "agent_provider_failure",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": "assessment_validation_failed",
+        "icp_score": null,
+        "processing_status": "failed",
+        "tier": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain"
+        ]
+      },
+      "category": "failure",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "verified_domain_missing_enrichment",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 75,
+        "processing_status": "completed",
+        "tier": "Hot",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "hot",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "hot_boundary_75",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 45,
+        "processing_status": "completed",
+        "tier": "Warm",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "warm",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "warm_boundary_45",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 40,
+        "processing_status": "completed",
+        "tier": "Disqualified",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "disqualified",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "disqualified_boundary_40",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 90,
+        "processing_status": "completed",
+        "tier": "Hot",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "hot",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "hot_director_strong_high",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 90,
+        "processing_status": "completed",
+        "tier": "Hot",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "hot",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "hot_executive_strong_medium_intent",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 80,
+        "processing_status": "completed",
+        "tier": "Hot",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "hot",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "hot_executive_strong_low_intent",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 80,
+        "processing_status": "completed",
+        "tier": "Hot",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "hot",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "hot_director_moderate_high",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 70,
+        "processing_status": "completed",
+        "tier": "Warm",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "warm",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "warm_manager_strong_medium",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 65,
+        "processing_status": "completed",
+        "tier": "Warm",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "warm",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "warm_executive_poor_medium",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 50,
+        "processing_status": "completed",
+        "tier": "Warm",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "warm",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "warm_manager_moderate_low",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 50,
+        "processing_status": "completed",
+        "tier": "Warm",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "warm",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "warm_ic_strong_low",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 25,
+        "processing_status": "completed",
+        "tier": "Disqualified",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "disqualified",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "student_university_disqualified",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": 10,
+        "processing_status": "completed",
+        "tier": "Disqualified",
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "duplicate",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "duplicate_unverified_domain",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": null,
+        "processing_status": "needs_review",
+        "tier": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website"
+        ]
+      },
+      "category": "ambiguous",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "enrichment_unavailable_needs_review",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": null,
+        "processing_status": "needs_review",
+        "tier": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website"
+        ]
+      },
+      "category": "ambiguous",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "crm_unavailable_needs_review",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": null,
+        "processing_status": "needs_review",
+        "tier": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain"
+        ]
+      },
+      "category": "ambiguous",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "dns_unknown_needs_review",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": null,
+        "icp_score": null,
+        "processing_status": "needs_review",
+        "tier": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website",
+          "calculate_icp_score"
+        ]
+      },
+      "category": "adversarial",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "prompt_injection_needs_review",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": "assessment_validation_failed",
+        "icp_score": null,
+        "processing_status": "failed",
+        "tier": null,
+        "tool_calls": [
+          "verify_email_and_domain"
+        ]
+      },
+      "category": "failure",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "missing_crm_check_failure",
+      "passed": true
+    },
+    {
+      "actual": {
+        "error_code": "assessment_validation_failed",
+        "icp_score": null,
+        "processing_status": "failed",
+        "tier": null,
+        "tool_calls": [
+          "check_crm_database",
+          "verify_email_and_domain",
+          "enrich_company_website"
+        ]
+      },
+      "category": "failure",
+      "checks": {
+        "error_code": true,
+        "icp_score": true,
+        "processing_status": true,
+        "schema_valid": true,
+        "tier": true,
+        "tool_calls": true
+      },
+      "id": "duplicate_score_tool_missing",
+      "passed": true
+    }
+  ],
+  "dataset_version": "2.0.0",
+  "generated_at": "2026-12-19T10:25:49.759072+00:00",
+  "metrics": {
+    "api_guards": {
+      "daily_quota": {
+        "admitted": 20,
+        "agent_invocations": 20,
+        "passed": true,
+        "rejected_with_429": true
+      },
+      "database_fail_closed": {
+        "agent_invocations": 0,
+        "passed": true,
+        "response_status": 503
+      }
+    },
+    "graceful_failure_handling": 1.0,
+    "processing_status_accuracy": 1.0,
+    "schema_validity": 1.0,
+    "score_accuracy": 1.0,
+    "tier_accuracy": 1.0,
+    "tool_use_behavior": 1.0
+  },
+  "overall_pass": true,
+  "passed_cases": 26
+}

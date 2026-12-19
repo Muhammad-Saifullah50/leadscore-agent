@@ -46,6 +46,17 @@ const SAMPLE_LEADS: Array<{ label: string; lead: LeadInput }> = [
         "Synthetic evaluation scenario only; no real employee or company request is represented. A hypothetical engineering organization has approved budget, plans to select a developer platform this month, and requests pricing and implementation details.",
     },
   },
+  {
+    label: "Director, high intent (Datadog)",
+    lead: {
+      full_name: "Jordan Reyes",
+      email: "jordan.reyes.eng@datadoghq.com",
+      company_name: "Datadog",
+      job_title: "Director of Engineering",
+      message:
+        "Our engineering team has approved budget and plans to select an observability platform this quarter. Please send pricing and implementation details.",
+    },
+  },
 ];
 
 export default function LeadForm() {

@@ -42,10 +42,6 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="notice notice-warning" role="note">
-        <strong>Public demo.</strong> Use synthetic information only. Do not submit real
-        personal or confidential data. Submissions appear on the public runs dashboard.
-      </div>
 
       <div className="split-layout">
         <LeadForm />

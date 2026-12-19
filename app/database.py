@@ -18,7 +18,7 @@ from app.schemas import InboundLead, QualificationReport, TraceEntry
 
 DATABASE_CONNECT_TIMEOUT_SECONDS = 5
 STALE_RUN_TIMEOUT = timedelta(minutes=15)
-DAILY_QUALIFICATION_LIMIT = 10
+DAILY_QUALIFICATION_LIMIT = 20
 _database_initialized = False
 _database_initialization_lock = Lock()
 
@@ -85,10 +85,19 @@ _SCHEMA_STATEMENTS = (
         client_hash CHAR(64) NOT NULL,
         utc_date DATE NOT NULL,
         request_count SMALLINT NOT NULL CHECK (
-            request_count BETWEEN 1 AND 10
+            request_count BETWEEN 1 AND 20
         ),
         PRIMARY KEY (client_hash, utc_date)
     )
+    """,
+    """
+    ALTER TABLE qualification_rate_limits
+    DROP CONSTRAINT IF EXISTS qualification_rate_limits_request_count_check
+    """,
+    """
+    ALTER TABLE qualification_rate_limits
+    ADD CONSTRAINT qualification_rate_limits_request_count_check
+    CHECK (request_count BETWEEN 1 AND 20)
     """,
 )
 

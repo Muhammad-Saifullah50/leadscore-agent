@@ -308,11 +308,6 @@ function Dashboard() {
         </Link>
       </header>
 
-      <div className="notice notice-warning" role="note">
-        <strong>Demo data is public.</strong> Submissions and qualification traces are visible
-        to everyone. Do not enter real personal or confidential information.
-      </div>
-
       <section className="card" aria-labelledby="history-heading">
         <div className="toolbar">
           <h2 className="visually-hidden" id="history-heading">

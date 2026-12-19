@@ -124,7 +124,9 @@ def install_verified_tool_mocks(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.mark.anyio
 async def test_harness_uses_sdk_tools_then_persists_assembled_report(
     monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
+    caplog.set_level("INFO", logger="app.agent")
     created_runs, saved_reports = install_persistence_mocks(monkeypatch)
     install_verified_tool_mocks(monkeypatch)
     agent, model = scripted_agent(successful_script())
@@ -167,6 +169,17 @@ async def test_harness_uses_sdk_tools_then_persists_assembled_report(
     ]
     assert all("reasoning" not in entry.message.lower() for entry in report.trace)
     model.assert_complete()
+
+    run_logs = [json.loads(r.getMessage()) for r in caplog.records if r.name == "app.agent"]
+    assert len(run_logs) == 1
+    run_log = run_logs[0]
+    assert run_log["event"] == "qualification_run"
+    assert run_log["run_id"] == str(report.run_id)
+    assert run_log["processing_status"] == "completed"
+    assert run_log["tool_calls"][-1] == "submit_assessment"
+    assert run_log["latency_ms"] >= 0
+    assert set(run_log) >= {"model", "model_requests", "total_tokens", "input_tokens"}
+    assert "taylor@customer.example" not in caplog.text
 
 
 @pytest.mark.anyio

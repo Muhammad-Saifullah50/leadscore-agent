@@ -198,7 +198,7 @@ def test_daily_slot_and_initial_run_are_reserved_in_one_transaction(
     assert "ON CONFLICT (client_hash, utc_date) DO UPDATE" in limit_query
     assert "request_count < %s" in limit_query
     assert "RETURNING request_count" in limit_query
-    assert limit_params == ("a" * 64, created_at.date(), 10)
+    assert limit_params == ("a" * 64, created_at.date(), 20)
     run_query, run_params = connection.calls[1]
     assert "INSERT INTO qualification_runs" in run_query
     assert run_params[0] == run_id

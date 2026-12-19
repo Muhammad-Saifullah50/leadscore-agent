@@ -1,5 +1,6 @@
 """FastAPI application entry point."""
 
+import logging
 import os
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
@@ -21,6 +22,8 @@ from app.schemas import (
     QualificationReport,
     Tier,
 )
+
+logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 app = FastAPI(
     title="CRM Lead Qualifier Agent",

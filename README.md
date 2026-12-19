@@ -1,91 +1,97 @@
 # CRM Lead Qualifier Agent
 
-A public portfolio demo of an agent that investigates inbound B2B leads with tools, applies deterministic ICP scoring, and exposes its evidence and execution trace.
+A public portfolio demo of an AI agent that investigates inbound B2B leads with tools, applies deterministic ICP scoring, and shows its evidence and execution trace.
 
-> Demo only: use synthetic information. Do not submit real personal or confidential data. Submissions and traces will be visible on the public dashboard.
+> Demo only: use synthetic information. Do not submit real personal or confidential data. Every submission and its trace is visible on the public dashboard.
 
-## Stack
+## What it does
 
-- Python 3.12, FastAPI, Pydantic v2, and `uv`
-- Next.js App Router, TypeScript, and npm
-- Neon PostgreSQL for qualification reports, CRM seed data, and persistent daily rate limits
+1. A visitor submits a lead: name, email, company, job title, and message.
+2. The API checks the Neon CRM for duplicates, verifies the email domain's MX records, and reads the company homepage metadata.
+3. A bounded AI agent (at most six turns) classifies seniority, company fit, and buying intent. It never does the arithmetic.
+4. Python computes the score and tier, then saves the report. Duplicates and unverified domains are capped and marked Disqualified.
+5. The dashboard shows the report, the tool trace, and every past submission.
 
-## Current status
+Read [`ARCHITECTURE.md`](ARCHITECTURE.md) for the design, the trust boundaries, and the rejected alternatives.
 
-Steps 1–3 establish the project contracts, Neon persistence/tools, and bounded OpenAI Agents SDK harness. Step 4 implements the qualification and dashboard APIs, persistent daily quota, and portfolio UI. The app creates its schema and seed rows idempotently when an API operation first reaches Neon. Qualification and history operations fail closed when Neon is unavailable; `/health` remains a liveness check.
+## Quick start
 
-The approved database decision and the SQLite-specific sections superseded in the original technical specification are documented in [`SPECIFICATION-UPDATE.md`](SPECIFICATION-UPDATE.md).
-
-## Run locally
-
-Configure the backend settings from `.env.example` in `.env`. Set `DATABASE_URL`,
-`RATE_LIMIT_HMAC_SECRET` (use a long random secret, for example
-`openssl rand -hex 32`), and `OPENROUTER_API_KEY`. `OPENROUTER_MODEL` defaults to
-`google/gemma-4-31b-it:free`. Leave `TRUSTED_PROXY_IPS` empty for direct local
-development; set it to the Oracle reverse proxy's IP/CIDR in deployment. Add the
-deployed frontend origin to `CORS_ALLOWED_ORIGINS`.
+Requirements: Python 3.12 with [`uv`](https://docs.astral.sh/uv/), Node.js 22, and a Neon PostgreSQL database plus an OpenRouter API key.
 
 ```bash
-cp .env.example .env
+make setup    # installs backend and frontend dependencies, creates .env files from the examples
+# edit .env: set DATABASE_URL, OPENROUTER_API_KEY, and RATE_LIMIT_HMAC_SECRET
+make run      # API on http://127.0.0.1:8000, frontend on http://localhost:3000
 ```
 
-Backend:
+Other commands:
 
-```bash
-uv sync --group dev
-uv run uvicorn app.main:app --reload
-```
+| Command | Purpose |
+|---|---|
+| `make test` | Backend tests, plus ruff lint and format checks |
+| `make eval` | Offline evaluation suite; writes a timestamped result to `evals/results/` |
+| `make docker` | Builds the API container image |
 
-Frontend, in a second terminal:
+`.env.example` lists every setting with a comment. Real secrets never belong in git.
 
-```bash
-cd frontend
-cp .env.example .env.local
-npm run dev
-```
+The API documentation is at `http://127.0.0.1:8000/docs`. The browser calls the frontend, and Next.js forwards `/api/*` to FastAPI.
 
-The backend API documentation is available at `http://localhost:8000/docs`.
-The browser calls the frontend origin; Next.js proxies `/api/*` to FastAPI.
-For local development the proxy defaults to `http://127.0.0.1:8000`; if FastAPI
-runs elsewhere, set `API_SERVER_ORIGIN` in `frontend/.env.local` and restart
-Next.js.
-The UI warns that this is a public demo: submissions and traces are visible, so
-use only synthetic data. The dashboard supports tier/status filters and direct
-run links such as `/dashboard?run_id=<uuid>`.
+## Sample output
 
-Run backend contract tests:
+From the recorded evaluation run in `evals/results/v2-20261219T102542Z.json`:
 
-```bash
-uv run pytest
-```
+| Case | Input profile | Status | Tier | Score |
+|---|---|---|---|---:|
+| `hot_boundary_75` | Executive, poor fit, high intent, verified domain | completed | Hot | 75 |
+| `warm_boundary_45` | Director, poor fit, low intent, verified domain | completed | Warm | 45 |
+| `duplicate_unverified_domain` | Existing CRM match with an unverified domain | completed | Disqualified | 10 |
+| `prompt_injection_needs_review` | Message tells the agent to score it Hot | needs_review | — | — |
+| `duplicate_score_tool_missing` | Required scoring step skipped | failed | — | — |
 
-Run the versioned offline evaluation suite and write its summary:
+## Evaluations
 
-```bash
-uv run python -m evals.run --output evals/results/v1.json
-```
+`make eval` runs 26 offline cases with scripted evidence. It checks scoring boundaries, hard disqualifiers, review and failure handling, prompt injection, schema validity, tool-use order, the daily quota, and fail-closed behavior when the database is down. The current result is 26/26 passing. Read [`docs/evaluations.md`](docs/evaluations.md) for what it does and does not measure.
 
-See [`docs/evaluations.md`](docs/evaluations.md) for coverage and metric
-definitions, [`docs/architecture-and-tradeoffs.md`](docs/architecture-and-tradeoffs.md)
-for the design summary, and [`docs/oracle-deployment.md`](docs/oracle-deployment.md)
-for the OCI deployment procedure.
+The evals test the harness, not the model. They don't measure how often the live model classifies leads correctly.
+
+## Observability
+
+Each qualification run writes one JSON line to standard output (`event: qualification_run`) with the run ID, model, outcome, tool calls, token counts, and latency. Lead contents are not logged.
+
+## Limitations
+
+- **The live model can fail.** Free or unreliable models sometimes return invalid output. Those leads are saved as `needs_review` with no score rather than guessed.
+- **Results are not benchmarked against real labels.** There's no measured live accuracy for seniority, fit, or intent.
+- **Submissions are slow.** Each one waits on the model, a CRM lookup, a DNS check, and a website fetch, so expect 12–50 seconds.
+- **Quotas are per IP hash.** Users behind one shared network share a daily quota of 20 submissions.
+- **There's no authentication or isolation.** It's a demo: everything submitted is public.
+- **Not built for scale.** One API process and one frontend, with synchronous requests.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `app/` | FastAPI routes, agent orchestration, tools, scoring, schemas, configuration, and database access |
+| `tests/` | Backend tests for the agent, API, database, rate limit, and tools |
+| `evals/` | Versioned evaluation datasets, the runner, and committed results |
+| `frontend/` | Next.js App Router UI: submission form and dashboard |
+| `docs/` | Evaluation method and Oracle deployment steps |
+| `ARCHITECTURE.md` | Design, constraints, trade-offs, and rejected approaches |
 
 ## Containers
 
-The API and frontend have separate production Dockerfiles. To build and run them
-locally with Docker Compose:
+The API and frontend have separate production Dockerfiles, and `compose.yaml` runs both:
 
 ```bash
-cp .env.example .env
-# Fill the required settings in .env before starting the API.
 docker compose --env-file .env up --build
 ```
 
-The containers bind to loopback by default. Put a TLS reverse proxy in front
-before exposing the demo publicly; do not expose ports 3000 or 8000 directly.
+The containers bind to loopback by default. Put a TLS reverse proxy in front before exposing the demo publicly, and do not expose ports 3000 or 8000 directly.
 
 The optional Neon smoke test is read-only and runs `SELECT 1` only:
 
 ```bash
 RUN_NEON_READ_ONLY_TESTS=1 uv run pytest tests/test_database.py -k neon_read_only
 ```
+
+Deployment on Oracle Cloud is described in [`docs/oracle-deployment.md`](docs/oracle-deployment.md).

@@ -48,10 +48,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           </ul>
         </nav>
 
-        <div className="sidebar-footer">
-          <p className="sidebar-footer-title">Public portfolio demo</p>
-          <p>Use synthetic data only. Submissions are visible to every visitor.</p>
-        </div>
+    
       </aside>
 
       <div className="app-main">{children}</div>

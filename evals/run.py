@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 
 from app import agent, database, main
 from app.agent_schemas import AgentAssessment
-from app.database import DatabaseNotReady
+from app.database import DAILY_QUALIFICATION_LIMIT, DatabaseNotReady
 from app.schemas import InboundLead, QualificationReport, TraceEntry
 from app.tool_schemas import (
     CrmLookupResult,
@@ -24,7 +24,7 @@ from app.tool_schemas import (
 from app.tools import calculate_icp_score
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATASET = ROOT / "evals" / "datasets" / "v1.json"
+DEFAULT_DATASET = ROOT / "evals" / "datasets" / "v2.json"
 TOOL_RESULT_TYPES = {
     "check_crm_database": CrmLookupResult,
     "verify_email_and_domain": DomainVerificationResult,
@@ -134,7 +134,7 @@ def _run_api_guard_checks(reference_report: QualificationReport) -> dict[str, An
     def reserve_slot(**_kwargs: object) -> bool:
         nonlocal request_count
         request_count += 1
-        return request_count <= 10
+        return request_count <= DAILY_QUALIFICATION_LIMIT
 
     async def fake_qualify(
         lead: InboundLead,
@@ -152,13 +152,16 @@ def _run_api_guard_checks(reference_report: QualificationReport) -> dict[str, An
         patch.object(agent, "qualify_lead", side_effect=fake_qualify),
         TestClient(main.app) as client,
     ):
-        responses = [client.post("/api/v1/qualify", json=sample_lead) for _ in range(11)]
+        responses = [
+            client.post("/api/v1/qualify", json=sample_lead)
+            for _ in range(DAILY_QUALIFICATION_LIMIT + 1)
+        ]
 
     quota_ok = (
-        all(response.status_code == 200 for response in responses[:10])
-        and responses[10].status_code == 429
-        and request_count == 11
-        and agent_call_count == 10
+        all(response.status_code == 200 for response in responses[:DAILY_QUALIFICATION_LIMIT])
+        and responses[DAILY_QUALIFICATION_LIMIT].status_code == 429
+        and request_count == DAILY_QUALIFICATION_LIMIT + 1
+        and agent_call_count == DAILY_QUALIFICATION_LIMIT
     )
 
     unavailable_agent_calls = 0
@@ -198,7 +201,7 @@ def _run_api_guard_checks(reference_report: QualificationReport) -> dict[str, An
         "daily_quota": {
             "passed": quota_ok,
             "admitted": sum(response.status_code == 200 for response in responses),
-            "rejected_with_429": responses[10].status_code == 429,
+            "rejected_with_429": responses[DAILY_QUALIFICATION_LIMIT].status_code == 429,
             "agent_invocations": agent_call_count,
         },
         "database_fail_closed": {
@@ -306,6 +309,7 @@ def main_cli() -> int:
     )
     arguments = parser.parse_args()
     result = run_evaluations(arguments.dataset)
+    result["generated_at"] = datetime.now(UTC).isoformat()
     output = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if arguments.output:
         arguments.output.parent.mkdir(parents=True, exist_ok=True)
