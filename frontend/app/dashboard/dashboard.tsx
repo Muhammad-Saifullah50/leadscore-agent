@@ -311,7 +311,7 @@ function Dashboard() {
         <div>
           <h1>Qualification runs</h1>
           <p className="page-subtitle">
-            Every demo submission with its score, tier and execution trace. Newest first.
+            Every submission with its score, tier and execution trace. Newest first.
           </p>
         </div>
         <Link className="button button-primary" href="/qualify">

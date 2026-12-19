@@ -120,7 +120,7 @@ export default function Home() {
           <a href="#stack">Stack</a>
         </nav>
         <Link className="landing-nav-cta" href="/qualify">
-          Try the demo <span aria-hidden="true">↗</span>
+          Try it <span aria-hidden="true">↗</span>
         </Link>
       </header>
 
@@ -138,15 +138,13 @@ export default function Home() {
             </p>
             <div className="landing-actions">
               <Link className="button button-primary button-large" href="/qualify">
-                Explore the live demo <span aria-hidden="true">↗</span>
+                Explore it live <span aria-hidden="true">↗</span>
               </Link>
               <Link className="landing-text-link" href="/dashboard">
                 Browse qualification runs <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <p className="landing-notice" role="note">
-              Demo only · Use synthetic information. Every submission is public.
-            </p>
+           
           </div>
 
           <div className="landing-preview" aria-label="Illustration of an auditable lead qualification report">
