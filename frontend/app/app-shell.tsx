@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Submit lead", icon: "M12 5v14M5 12h14" },
+  { href: "/", label: "Home", icon: "M3 11l9-8 9 8M5 10v10h14V10" },
+  { href: "/qualify", label: "Submit lead", icon: "M12 5v14M5 12h14" },
   {
     href: "/dashboard",
     label: "Qualification runs",
@@ -14,6 +15,10 @@ const NAV_ITEMS = [
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+
+  if (pathname === "/") {
+    return <div className="marketing-shell">{children}</div>;
+  }
 
   return (
     <div className="app-layout">

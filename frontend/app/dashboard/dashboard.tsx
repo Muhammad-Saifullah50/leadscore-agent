@@ -314,7 +314,7 @@ function Dashboard() {
             Every demo submission with its score, tier and execution trace. Newest first.
           </p>
         </div>
-        <Link className="button button-primary" href="/">
+        <Link className="button button-primary" href="/qualify">
           New submission
         </Link>
       </header>
@@ -372,7 +372,7 @@ function Dashboard() {
         {!isLoadingHistory && !listError && history?.items.length === 0 ? (
           <div className="empty-state">
             <p>No submissions match these filters yet.</p>
-            <Link className="button button-secondary button-small" href="/">
+            <Link className="button button-secondary button-small" href="/qualify">
               Submit a sample lead
             </Link>
           </div>

@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "contentful": {
+        "type": "remote",
+        "url": "https://mcp.contentful.com/mcp"
+      }
+    }
+  }
+}
